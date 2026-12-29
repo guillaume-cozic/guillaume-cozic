@@ -130,7 +130,7 @@ components:
 
 **Creative North Star: "The Demo Bench"**
 
-A dark, quiet workbench where four real products are switched on one after the other. The frame stays neutral (night backgrounds, bone text, hairline borders) so each product can bring its own colour and its own animated scene. The page is a CV, so it reads top to bottom like a document: identity and the two missions on offer (AI in a product, AI in a team), the guardrail method, AI in a team (roles and rules), AI in a product (practices with their proof), then one section per product, each with the same rhythm of scene, explanation, problem and solution, then what AI changed; it closes on the career timeline, the working style and the contact block.
+A dark, quiet workbench where four real products are switched on one after the other. The frame stays neutral (night backgrounds, bone text, hairline borders) so each product can bring its own colour and its own animated scene. The page is a CV, so it reads top to bottom like a document: identity and the two missions on offer (AI in a product, AI in a team), AI in a team (roles and rules), AI in a product (practices with their proof), then one section per product, each with the same rhythm of scene, explanation, problem and solution, then what AI changed; it closes on the career timeline, the working style and the contact block.
 
 Personality comes from three precise details rather than decoration: the ember orange of the person (download, portrait ring, principle numbers), the italic serif motto as the only literary voice, and monospace kept for real technical material (stack chips, timings, the `claude` prompt).
 
@@ -252,6 +252,9 @@ Four role nodes in a row (16px radius, night raised), joined by mono link labels
 
 ### Navigation
 Sticky top bar with 12px backdrop blur over 78% night. Links are slate pills turning bone on hover; the current section is a bone pill with night text. Below 820px (seven links no longer fit), a burger opens a full-width list (aria-expanded, Escape and outside click close it).
+
+### Method deck (`/methode/`)
+The guardrail method lives on its own page as slides: a horizontal scroll-snap row, one full-height `section` per slide, each with its own hash. Guardrail slides pair text with one diagram in a panel frame (22px radius) and set `--accent` once. The bottom bar holds one segment per slide, the count and two 44px buttons; arrows, Page Up/Down, Space, Home and End also work. Columns stack at 900px and a slide taller than the screen scrolls vertically. Without JavaScript the segments still link to each slide; in print, one slide per page.
 
 ### Product Scene (signature)
 A 600×400 SVG reproduction of the real product screen inside a 22px stage frame, `role="img"` with a full French description. Plays when 35% visible, loops on `data-loop`, pauses off-screen, jumps to its final frame under reduced motion.

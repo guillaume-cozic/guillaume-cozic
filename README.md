@@ -83,14 +83,14 @@ Le métier définit le *quoi*, la technique le *comment*, et l'IA assiste chaque
 
 ## Projets phares
 
-### Trois produits livrés avec des agents IA — novembre 2026
+### Trois produits livrés avec des agents IA — novembre et décembre 2026
 [Démonstrations animées sur le CV interactif](https://guillaume-cozic.github.io/guillaume-cozic/)
 
 | Produit | Ce qu'il fait | L'IA dans le produit |
 |---|---|---|
+| **[Butterfly 360 · Support](https://guillaume-cozic.github.io/guillaume-cozic/#butterfly)** | Remplace la boîte email que dix personnes se partagent : chaque demande devient un ticket attribué, préparé et mesuré | Qualification par LLM, assistant branché sur l'API du LMS, validation humaine de chaque action |
 | **[QA Runner](https://guillaume-cozic.github.io/guillaume-cozic/#qa-runner)** | Des agents jouent les scénarios de recette dans de vrais navigateurs et remontent chaque écart avec ses captures | Claude Code pilote le navigateur via Playwright MCP, dans un conteneur par campagne, avec des jetons dédiés et un proxy filtrant |
 | **[Attelya](https://guillaume-cozic.github.io/guillaume-cozic/#attelya)** | L'artiste parle de son univers, un agent conçoit son site | Agent de conception intégré (SDK Anthropic), budget mensuel par artiste |
-| **[Butterfly 360 · Support](https://guillaume-cozic.github.io/guillaume-cozic/#butterfly)** | Une boîte de tickets où chaque email est qualifié, assigné et préparé | Qualification par LLM, assistant branché sur l'API du LMS, validation humaine de chaque action |
 
 ### ZouriteBnb — marketplace de location de logements
 [Code](https://github.com/guillaume-cozic/zouritebnb) · [www.zouritebnb.com](https://www.zouritebnb.com) · projet personnel, 2026, en préproduction
