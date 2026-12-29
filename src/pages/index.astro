@@ -27,7 +27,7 @@ const stackIa = ['Claude Code', 'Claude Agent SDK', 'SDK Anthropic', 'LangGraph'
 
 const parcours = [
   {
-    period: '2024 → déc. 2026',
+    period: '2024 → nov. 2026',
     company: 'MaxiCoffee',
     role: 'Développeur back-end Laravel',
     text: "Onboarding et offboarding des salariés automatisés, référentiel des sites de commande, déclaration de pannes. Monolithe modulaire, CQRS, TDD et architecture hexagonale.",
@@ -56,6 +56,23 @@ const parcours = [
     role: 'Responsable technique',
     text: "Éditeur de sites\u00a0: 8 sites en production. Encadrement d'un designer et de deux développeurs PHP, parc de 10 serveurs Linux.",
   },
+];
+
+// Frise du parcours : années décimales, `lane` = ligne sur grand écran.
+const friseStart = 2014.5;
+const friseEnd = 2027;
+const frisePos = (year: number) => `${(((year - friseStart) / (friseEnd - friseStart)) * 100).toFixed(2)}%`;
+const friseYears = Array.from({ length: 12 }, (_, i) => 2015 + i);
+const frise = [
+  { name: 'Aicom', dates: 'août 2014 à juillet 2017', from: 2014.58, to: 2017.5, lane: 0, kind: 'job' },
+  { name: 'Boostmyshop', dates: 'juillet 2017 à décembre 2018', from: 2017.5, to: 2019, lane: 0, kind: 'job' },
+  { name: 'Teddilab', dates: 'janvier 2019 à mars 2022', from: 2019, to: 2022.17, lane: 0, kind: 'job' },
+  { name: 'IAD', dates: 'mars 2022 à mai 2023', from: 2022.17, to: 2023.42, lane: 0, kind: 'job' },
+  { name: 'Butterfly', dates: 'juin 2023 à août 2024', from: 2023.42, to: 2024.58, lane: 0, kind: 'job' },
+  { name: 'MaxiCoffee', dates: 'août 2024 à novembre 2026', from: 2024.58, to: 2026.92, lane: 0, kind: 'job' },
+  { name: 'Butterfly · épisodique', dates: "d'août 2024 à octobre 2026", from: 2024.58, to: 2026.83, lane: 1, kind: 'part' },
+  { name: 'Butterfly 360 · QA Runner', dates: 'novembre et décembre 2026', from: 2026.83, to: 2027, lane: 1, kind: 'ia', label: 'none' },
+  { name: 'Zouritebnb · Attelya', dates: 'depuis mars 2026', from: 2026.17, to: 2027, lane: 2, kind: 'ia', label: 'before' },
 ];
 
 const softSkills = [
@@ -374,6 +391,24 @@ const softSkills = [
       <div class="container">
         <h2 class="reveal">Parcours</h2>
         <p class="method-intro reveal">Avant les agents, plus de dix ans de back-end en équipe&nbsp;: du legacy à faire évoluer, des tests à installer, des développeurs à accompagner.</p>
+
+        <div class="frise reveal">
+          <ol class="frise-items">
+            {frise.map((f) => (
+              <li
+                class:list={['frise-item', f.kind, f.label && `label-${f.label}`]}
+                style={`--from:${frisePos(f.from)};--to:${frisePos(f.to)};--lane:${f.lane}`}
+                title={`${f.name}, ${f.dates}`}
+              >
+                <span class="frise-name">{f.name}<span class="frise-dates">, {f.dates}</span></span>
+                <span class="frise-track" aria-hidden="true"><span class="frise-bar"></span></span>
+              </li>
+            ))}
+          </ol>
+          <div class="frise-axis mono" aria-hidden="true">
+            {friseYears.map((y) => <span style={`left:${frisePos(y)}`}>{y}</span>)}
+          </div>
+        </div>
 
         <ol class="timeline">
           {parcours.map((p) => (
@@ -839,6 +874,29 @@ const softSkills = [
     color: var(--ink-2);
   }
 
+  /* Frise du parcours */
+  .frise { margin: 0 0 40px; --lane-h: 36px; }
+  .frise-items { list-style: none; margin: 0; padding: 0; position: relative; height: calc(var(--lane-h) * 3); }
+  .frise-item { --bar: var(--cv-blue); font-size: var(--text-meta); }
+  .frise-item.ia { --bar: var(--cv-orange); }
+  .frise-bar {
+    position: absolute; inset-block: 0; left: var(--from); width: calc(var(--to) - var(--from));
+    background: var(--bar); border-radius: 4px; border-right: 2px solid var(--bg);
+  }
+  .frise-item.part .frise-bar { background: none; border: 1px dashed var(--bar); }
+  .frise-track { position: absolute; inset-inline: 0; top: calc(var(--lane) * var(--lane-h)); height: 28px; }
+  .frise-name {
+    position: absolute; z-index: 1; top: calc(var(--lane) * var(--lane-h)); left: var(--from); width: calc(var(--to) - var(--from));
+    line-height: 28px; text-align: center; white-space: nowrap; font-weight: 600; color: var(--on-accent);
+  }
+  .frise-item.part .frise-name, .label-before .frise-name { color: var(--ink); }
+  .label-before .frise-name { left: auto; right: calc(100% - var(--from) + 10px); width: auto; }
+  .frise-dates, .label-none .frise-name {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .frise-axis { position: relative; height: 28px; border-top: 1px solid var(--ink-3); color: var(--ink-3); font-size: var(--text-label); }
+  .frise-axis span { position: absolute; padding: 6px 0 0 6px; border-left: 1px solid var(--line); }
+
   /* Parcours */
   .timeline { list-style: none; padding: 0; margin: 0; }
   .timeline li, .tl-more > div {
@@ -876,6 +934,10 @@ const softSkills = [
     .roles-ia { grid-template-columns: minmax(0, 1fr); }
     .rules, .rules.three { grid-template-columns: minmax(0, 1fr); }
     .timeline li, .tl-more > div { grid-template-columns: minmax(0, 1fr); }
+    .frise-items { height: auto; display: grid; gap: 10px; padding-bottom: 12px; }
+    .frise-item .frise-name { position: static; display: block; width: auto; height: auto; clip-path: none; line-height: 1.5; text-align: left; color: var(--ink); }
+    .frise-track { position: relative; display: block; top: 0; height: 10px; background: var(--bg-2); border-radius: 4px; }
+    .frise-axis span:nth-child(3n + 2), .frise-axis span:nth-child(3n) { display: none; }
     .tl-more dt { grid-column: auto; }
     .principles { grid-template-columns: minmax(0, 1fr); }
     .cards, .steps { grid-template-columns: minmax(0, 1fr); }
