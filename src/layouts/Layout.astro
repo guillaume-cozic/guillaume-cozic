@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import interUrl from '../assets/fonts/inter-latin.woff2?url';
+import groteskUrl from '../assets/fonts/space-grotesk-latin.woff2?url';
 
 interface Props {
   title: string;
@@ -17,12 +19,9 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
-      rel="stylesheet"
-    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={groteskUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <slot />
@@ -44,20 +43,77 @@ const { title, description } = Astro.props;
       );
       document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+      // Caméra mobile : sur petit écran, un cadrage carré suit l'action de la scène
+      // ([début en s, x, y, côté] dans le viewBox 600×400 d'origine).
+      type Shot = [number, number, number, number];
+      const phone = window.matchMedia('(max-width: 560px)');
+      const GLIDE = 0.8;
+      const shotsOf = new WeakMap<HTMLElement, Shot[]>();
+      // Horloge de la scène : une animation infinie, remise à zéro avec les autres.
+      const clockOf = new WeakMap<HTMLElement, Animation>();
+      const camRaf = new WeakMap<HTMLElement, number>();
+      const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+      function frameAt(shots: Shot[], t: number): Shot {
+        let i = 0;
+        while (i + 1 < shots.length && t >= shots[i + 1][0]) i++;
+        const cur = shots[i];
+        const prev = shots[i - 1];
+        if (!prev || t >= cur[0] + GLIDE) return cur;
+        const p = easeInOut((t - cur[0]) / GLIDE);
+        return cur.map((v, k) => prev[k] + (v - prev[k]) * p) as Shot;
+      }
+
+      function frame(scene: HTMLElement, shot: Shot) {
+        const [, x, y, w] = shot;
+        scene.querySelector('svg')?.setAttribute('viewBox', `${x} ${y} ${w} ${w}`);
+      }
+
+      function setupCamera(scene: HTMLElement) {
+        const shots = shotsOf.get(scene);
+        if (!shots) return;
+        stopCamera(scene);
+        scene.classList.toggle('cam', phone.matches);
+        if (phone.matches) frame(scene, shots[reduced ? shots.length - 1 : 0]);
+        else scene.querySelector('svg')?.setAttribute('viewBox', '0 0 600 400');
+      }
+
+      function runCamera(scene: HTMLElement) {
+        const shots = shotsOf.get(scene);
+        if (!shots || !phone.matches || reduced) return;
+        stopCamera(scene);
+        const tick = () => {
+          const t = Number(clockOf.get(scene)?.currentTime ?? 0) / 1000;
+          frame(scene, frameAt(shots, t));
+          camRaf.set(scene, requestAnimationFrame(tick));
+        };
+        camRaf.set(scene, requestAnimationFrame(tick));
+      }
+
+      function stopCamera(scene: HTMLElement) {
+        const id = camRaf.get(scene);
+        if (id) cancelAnimationFrame(id);
+        camRaf.delete(scene);
+      }
+
       // Scènes animées : jouées quand elles sont visibles, rejouées en boucle
       const timers = new WeakMap<Element, number>();
 
       function restart(scene: HTMLElement) {
         // Toutes les animations CSS de la scène repartent de zéro.
-        scene.getAnimations({ subtree: true }).forEach((a) => {
+        const anims = scene.getAnimations({ subtree: true });
+        anims.forEach((a) => {
           a.currentTime = 0;
         });
         scene.classList.add('play');
+        const clock = anims.find((a) => a.effect?.getTiming().iterations === Infinity);
+        if (clock) clockOf.set(scene, clock);
       }
 
       function start(scene: HTMLElement) {
         stop(scene);
         restart(scene);
+        runCamera(scene);
         const loop = Number(scene.dataset.loop);
         if (!reduced && loop > 0) {
           timers.set(scene, window.setInterval(() => restart(scene), loop));
@@ -68,7 +124,20 @@ const { title, description } = Astro.props;
         const t = timers.get(scene);
         if (t) window.clearInterval(t);
         timers.delete(scene);
+        stopCamera(scene);
       }
+
+      const scenes = document.querySelectorAll<HTMLElement>('.scene');
+      scenes.forEach((s) => {
+        if (s.dataset.cam) shotsOf.set(s, JSON.parse(s.dataset.cam));
+        setupCamera(s);
+      });
+      phone.addEventListener('change', () =>
+        scenes.forEach((s) => {
+          setupCamera(s);
+          if (timers.has(s)) runCamera(s);
+        }),
+      );
 
       const sceneObserver = new IntersectionObserver(
         (entries) => {
@@ -84,7 +153,7 @@ const { title, description } = Astro.props;
         },
         { threshold: 0.35 },
       );
-      document.querySelectorAll<HTMLElement>('.scene').forEach((s) => sceneObserver.observe(s));
+      scenes.forEach((s) => sceneObserver.observe(s));
 
       document.querySelectorAll<HTMLButtonElement>('[data-replay]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -92,33 +161,6 @@ const { title, description } = Astro.props;
           if (scene) start(scene);
         });
       });
-
-      // Compteurs animés
-      const countObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const el = entry.target as HTMLElement;
-            countObserver.unobserve(el);
-            const target = Number(el.dataset.count);
-            if (reduced) {
-              el.textContent = String(target);
-              continue;
-            }
-            const t0 = performance.now();
-            const duration = 1400;
-            const tick = (now: number) => {
-              const p = Math.min(1, (now - t0) / duration);
-              const eased = 1 - Math.pow(1 - p, 3);
-              el.textContent = String(Math.round(target * eased));
-              if (p < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }
-        },
-        { threshold: 0.6 },
-      );
-      document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => countObserver.observe(el));
 
       // Navigation : projet courant
       const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
@@ -150,7 +192,7 @@ const { title, description } = Astro.props;
       document.addEventListener('click', (e) => {
         if (topbar && !topbar.contains(e.target as Node)) setMenu(false);
       });
-      window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => {
+      window.matchMedia('(min-width: 821px)').addEventListener('change', (e) => {
         if (e.matches) setMenu(false);
       });
 

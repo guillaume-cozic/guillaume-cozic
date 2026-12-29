@@ -1,7 +1,6 @@
 ---
 interface Props {
   id: string;
-  index: string;
   kicker: string;
   name: string;
   tagline: string;
@@ -16,7 +15,7 @@ interface Props {
   reverse?: boolean;
 }
 
-const { id, index, kicker, name, tagline, period, description, ai, stack, problem, answer, accent, sceneId, reverse } =
+const { id, kicker, name, tagline, period, description, ai, stack, problem, answer, accent, sceneId, reverse } =
   Astro.props;
 ---
 
@@ -37,10 +36,9 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
       </div>
 
       <div class="text">
-        <p class="eyebrow reveal"><span class="idx">{index}</span> {kicker}</p>
         <h2 class="reveal">{name}</h2>
         <p class="tagline reveal">{tagline}</p>
-        <p class="period mono reveal">{period}</p>
+        <p class="period mono reveal"><span class="kicker">{kicker}</span> · {period}</p>
         <p class="desc reveal">{description}</p>
       </div>
     </div>
@@ -59,7 +57,7 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
 
     <div class="below">
       <details class="ai reveal" open>
-        <summary>Ce que l'IA a changé</summary>
+        <summary>Ce que l'IA a changé<svg class="toggle" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8" /></svg></summary>
         <ul>
           {ai.map((item) => <li>{item}</li>)}
         </ul>
@@ -74,6 +72,7 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
 
 <style>
   .project {
+    --accent-ink: color-mix(in srgb, var(--accent) 78%, var(--ink));
     padding: clamp(72px, 12vw, 140px) 0;
     border-top: 1px solid var(--line);
     position: relative;
@@ -106,8 +105,9 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
   .stage-frame {
     border-radius: 22px;
     padding: 6px;
-    background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 55%, transparent), transparent 45%), var(--panel);
-    box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 40%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: var(--panel);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.8);
   }
   .replay {
     margin: 14px auto 0;
@@ -119,26 +119,26 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
     color: var(--ink-2);
     border-radius: 999px;
     padding: 7px 14px;
-    font: 500 0.82rem var(--font-body);
+    font: 500 var(--text-meta) var(--font-body);
     cursor: pointer;
     transition: color .2s, border-color .2s;
   }
   .replay:hover { color: var(--accent); border-color: var(--accent); }
   .replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .idx { color: var(--accent); }
   h2 {
-    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-size: var(--text-headline);
     letter-spacing: -0.03em;
-    margin: 10px 0 14px;
+    margin: 0 0 14px;
   }
   .tagline {
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-size: var(--text-tagline);
     line-height: 1.45;
     margin: 0 0 10px;
     color: var(--ink);
   }
-  .period { color: var(--accent); font-size: 0.85rem; margin: 0 0 18px; }
+  .period { color: var(--ink-2); font-size: var(--text-meta); margin: 0 0 18px; }
+  .kicker { color: var(--accent-ink); }
   .desc { color: var(--ink-2); margin: 0; }
 
   /* Ligne 2 : problème | solution */
@@ -157,29 +157,30 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
     background: color-mix(in srgb, var(--accent) 9%, transparent);
     position: relative;
   }
-  .pb-answer::before {
-    content: '→';
+  .pb-answer::before,
+  .pb-answer::after {
+    content: '';
     position: absolute;
     left: -11px;
     top: 20px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 0.75rem;
     background: var(--accent);
-    color: var(--bg);
+  }
+  .pb-answer::after {
+    background: var(--bg);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 10h7M10.5 7l3 3-3 3'/%3E%3C/svg%3E") center / 20px no-repeat;
   }
   .pb dt {
-    font: 600 0.72rem var(--font-mono);
+    font: 600 var(--text-label) var(--font-mono);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-3);
     margin-bottom: 6px;
   }
-  .pb-answer dt { color: var(--accent); }
-  .pb dd { margin: 0; font-size: 0.97rem; line-height: 1.55; color: var(--ink-2); }
+  .pb-answer dt { color: var(--accent-ink); }
+  .pb dd { margin: 0; font-size: var(--text-small); line-height: 1.55; color: var(--ink-2); }
   .pb-answer dd { color: var(--ink); }
 
   /* Reste : IA + stack */
@@ -191,17 +192,17 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
   }
   .ai summary {
     cursor: pointer;
-    font: 600 1rem var(--font-display);
+    font: 600 var(--text-subtitle) var(--font-display);
     list-style: none;
     display: flex;
     align-items: center;
     gap: 8px;
   }
   .ai summary::-webkit-details-marker { display: none; }
-  .ai summary::after { content: '+'; color: var(--accent); transition: transform .2s; }
-  .ai[open] summary::after { transform: rotate(45deg); }
-  .ai ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .ai li { color: var(--ink-2); font-size: 0.95rem; padding-left: 18px; position: relative; }
+  .ai .toggle { width: 12px; height: 12px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; transition: transform .2s cubic-bezier(.25,1,.5,1); }
+  .ai[open] .toggle { transform: rotate(45deg); }
+  .ai ul { max-width: 75ch; margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .ai li { color: var(--ink-2); font-size: var(--text-small); padding-left: 18px; position: relative; }
   .ai li::before {
     content: '';
     position: absolute;
@@ -216,11 +217,16 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
 
   .stack { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .stack li {
-    font: 500 0.78rem var(--font-mono);
+    font: 500 var(--text-label) var(--font-mono);
     padding: 5px 10px;
     border-radius: 999px;
     border: 1px solid var(--line);
     color: var(--ink-2);
+  }
+
+  @media (pointer: coarse) {
+    .ai summary { padding-block: 11px; margin-block: -11px; }
+    .replay { padding-block: 12px; }
   }
 
   @media (max-width: 900px) {
@@ -228,6 +234,7 @@ const { id, index, kicker, name, tagline, period, description, ai, stack, proble
     .reverse .stage { order: 0; }
     .pb { grid-template-columns: minmax(0, 1fr); }
     .pb-answer { border-left: 0; border-top: 1px solid var(--line); }
-    .pb-answer::before { left: 20px; top: -11px; content: '↓'; }
+    .pb-answer::before, .pb-answer::after { left: 20px; top: -11px; }
+    .pb-answer::after { rotate: 90deg; }
   }
 </style>

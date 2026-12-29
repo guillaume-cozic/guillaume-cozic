@@ -7,6 +7,55 @@ import AttelyaAnimation from '../components/animations/AttelyaAnimation.astro';
 import ButterflyAnimation from '../components/animations/ButterflyAnimation.astro';
 import ButterflyFlow from '../components/ButterflyFlow.astro';
 
+const cvPdf = `${import.meta.env.BASE_URL}CV_Guillaume_Cozic_Product_IA_Engineer.pdf`;
+
+// Lien public vers les slides « L'IA dans une équipe ». Vide : le lien n'est pas affiché.
+const deckUrl = '';
+
+const reglesEquipe = [
+  { title: 'La spec avant le code', text: "Une spec non validée par le métier n'entre pas en développement." },
+  { title: 'Un propriétaire par étape', text: "Spécification, plan, tâches, implémentation\u00a0: l'IA rédige ou propose, une personne nommée valide." },
+  { title: 'Trois niveaux de contrôle', text: "Des checks déterministes d'abord, une IA qui relit l'IA ensuite, une revue humaine enfin, sur de petits diffs." },
+  { title: 'Le dépôt porte la méthode', text: "Constitution, specs, skills et tests sont versionnés avec le code\u00a0: chaque personne et chaque agent applique les mêmes règles, quel que soit le modèle d'IA." },
+  { title: 'La confidentialité se décide avant', text: "Ce qui peut être envoyé à un modèle d'IA est validé avec le client avant de commencer." },
+  { title: 'Sur du legacy, une bulle', text: "Le nouveau code naît testé, dans une bulle à côté de l'existant, isolée par une couche anticorruption. Je le pratiquais déjà chez Teddilab et chez IAD, avant les agents." },
+];
+
+const stackIa = ['Claude Code', 'Claude Agent SDK', 'SDK Anthropic', 'LangGraph', 'MCP', 'Playwright MCP', 'Langfuse', 'LLM-as-judge', 'Ollama · vLLM', 'Spec Kit'];
+
+const parcours = [
+  {
+    period: '2024 → déc. 2026',
+    company: 'MaxiCoffee',
+    role: 'Développeur back-end Laravel',
+    text: "Onboarding et offboarding des salariés automatisés, référentiel des sites de commande, déclaration de pannes. Monolithe modulaire, CQRS, TDD et architecture hexagonale.",
+  },
+  {
+    period: '2022 → 2023',
+    company: 'IAD',
+    role: 'Développeur back-end Symfony',
+    text: "Diffusion des annonces immobilières. Une architecture hexagonale et CQS construite à côté d'un legacy PHP 5.3, des exports passés en batch (+20 à 30\u00a0% de performance) et du mentoring en TDD.",
+  },
+  {
+    period: '2019 → 2022',
+    company: 'Teddilab',
+    role: 'Développeur back-end Laravel',
+    text: "E-learning aéronautique\u00a0: licences, facturation, paiements. Sur un legacy sans tests, une bulle en TDD pour chaque nouveauté et des tests de bout en bout avant chaque refactoring.",
+  },
+  {
+    period: '2017 → 2018',
+    company: 'Boostmyshop',
+    role: 'Lead technique',
+    text: "Repricing e-commerce\u00a0: 40\u00a0millions de repricings par semaine, objectif zéro bug. Migration de Laravel 4.2 vers 5.6, DDD, CQRS, TDD.",
+  },
+  {
+    period: '2014 → 2017',
+    company: 'Aicom',
+    role: 'Responsable technique',
+    text: "Éditeur de sites\u00a0: 8 sites en production. Encadrement d'un designer et de deux développeurs PHP, parc de 10 serveurs Linux.",
+  },
+];
+
 const softSkills = [
   { title: 'Pédagogie', text: 'Expliquer simplement des choix techniques à des non-techniciens.' },
   { title: 'Écoute', text: 'Faire expliciter les besoins métier et les challenger de manière constructive.' },
@@ -56,22 +105,24 @@ const derive = {
 ---
 
 <Layout
-  title="Guillaume Cozic · Product Engineer"
-  description="CV interactif de Guillaume Cozic, Product Engineer : QA Runner, Attelya, le support Butterfly 360 et Zouritebnb, quatre produits conçus et livrés avec des agents IA."
+  title="Guillaume Cozic · Product IA Engineer"
+  description="CV interactif de Guillaume Cozic, Product IA Engineer : intégrer l'IA dans un logiciel et l'utiliser au sein d'une équipe. Quatre produits conçus et livrés avec des agents IA, en démonstration : QA Runner, Attelya, Butterfly 360 et Zouritebnb."
 >
   <div class="progress" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">G·C</a>
-      <nav id="topbar-nav" aria-label="Projets">
+      <nav id="topbar-nav" aria-label="Sections">
         <a href="#methode" data-nav="methode">Méthode</a>
+        <a href="#equipe" data-nav="equipe">Équipe</a>
         <a href="#qa-runner" data-nav="qa-runner">QA Runner</a>
         <a href="#attelya" data-nav="attelya">Attelya</a>
         <a href="#butterfly" data-nav="butterfly">Butterfly</a>
         <a href="#zouritebnb" data-nav="zouritebnb">Zouritebnb</a>
+        <a href="#parcours" data-nav="parcours">Parcours</a>
       </nav>
-      <a class="topbar-cv" href={`${import.meta.env.BASE_URL}CV_Guillaume_Cozic_Product_Engineer.pdf`} download aria-label="Télécharger le CV PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>CV PDF</span></a>
+      <a class="topbar-cv" href={cvPdf} download aria-label="Télécharger le CV PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>CV PDF</span></a>
       <button class="burger" type="button" aria-controls="topbar-nav" aria-expanded="false" aria-label="Ouvrir le menu">
         <span></span><span></span><span></span>
       </button>
@@ -80,19 +131,18 @@ const derive = {
 
   <main id="top">
     <section class="hero" id="intro">
-      <div class="hero-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-head">
           <div class="hero-id">
+            <h1 class="reveal">Guillaume Cozic</h1>
             <p class="role reveal">
               <span class="role-product">Produit</span>
               <span class="role-line" aria-hidden="true"></span>
-              <span class="role-main">Product Engineer</span>
+              <span class="role-main">Product IA Engineer</span>
               <span class="role-line" aria-hidden="true"></span>
               <span class="role-tech">Tech</span>
             </p>
-            <h1 class="reveal">Guillaume Cozic</h1>
-            <p class="motto reveal">Le produit et le code, du cadrage à la mise en production.</p>
+            <p class="motto reveal">L'IA va vite. Je fais en sorte qu'elle aille dans la bonne direction.</p>
             <p class="pitch reveal">Ingénieur ISEN, plus de dix ans de back-end PHP et TypeScript en architecture hexagonale. Aujourd'hui, je conçois et livre des produits complets avec des agents IA.</p>
             <ul class="contact reveal" aria-label="Coordonnées">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Le Pradet (83)</li>
@@ -103,12 +153,36 @@ const derive = {
               <li><a href="https://malt.fr/profile/guillaumecozic" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>malt.fr/profile/guillaumecozic</a></li>
               <li><a class="accent-link" href="https://www.zouritebnb.com" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>www.zouritebnb.com</a></li>
             </ul>
-            <a class="download reveal" href={`${import.meta.env.BASE_URL}CV_Guillaume_Cozic_Product_Engineer.pdf`} download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Télécharger mon CV <span>PDF · 364 Ko</span></a>
+            <a class="download reveal" href={cvPdf} download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Télécharger mon CV <span>PDF · 399 Ko</span></a>
           </div>
           <figure class="portrait reveal">
             <span class="portrait-ring" aria-hidden="true"></span>
-            <img src={`${import.meta.env.BASE_URL}guillaume-cozic.png`} width="360" height="360" alt="Portrait de Guillaume Cozic" />
+            <picture>
+              <source srcset={`${import.meta.env.BASE_URL}guillaume-cozic.webp`} type="image/webp" />
+              <img src={`${import.meta.env.BASE_URL}guillaume-cozic.png`} width="360" height="360" alt="Portrait de Guillaume Cozic" fetchpriority="high" />
+            </picture>
           </figure>
+        </div>
+
+        <div class="offers reveal">
+          <p class="offers-lead">Je recherche des missions freelance, à distance ou sur site, sur deux sujets.</p>
+          <ul>
+            <li style="--accent: var(--cv-orange)">
+              <h2>L'IA dans votre logiciel</h2>
+              <p>Agents outillés, qualification par LLM, assistants branchés sur vos API. En production, cela veut dire un périmètre défini, un coût borné et un humain pour valider.</p>
+              <div class="offer-links">
+                <a class="more" href="#ia">Ce que j'ai mis en place<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+              </div>
+            </li>
+            <li style="--accent: var(--cv-blue)">
+              <h2>L'IA dans votre équipe</h2>
+              <p>Des specs partagées, des garde-fous dans le dépôt, une revue humaine&nbsp;: une méthode pour livrer plus vite avec des agents sans dégrader le code, y compris sur du legacy.</p>
+              <div class="offer-links">
+                <a class="more" href="#equipe">Les rôles et les règles<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+                <a class="more" href="#methode">Les garde-fous<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+              </div>
+            </li>
+          </ul>
         </div>
 
         <ol class="principles reveal">
@@ -117,7 +191,7 @@ const derive = {
           <li><span class="mono">03</span><strong>Itérer</strong><p>Transformer chaque retour utilisateur en évolution, vite et en confiance.</p></li>
         </ol>
 
-        <div class="terminal reveal" aria-label="Cycle de travail : spécifier, encadrer, déléguer, vérifier, livrer, mesurer">
+        <div class="terminal reveal" role="img" aria-label="Cycle de travail : spécifier, encadrer, déléguer, vérifier, livrer, mesurer">
           <span class="prompt">$</span>
           <span class="cmd">claude</span>
           <span class="rotator" aria-hidden="true">
@@ -127,22 +201,21 @@ const derive = {
             <span>« livre la v1 en production »</span>
             <span>« mesure l'impact, puis itère »</span>
           </span>
-          <span class="caret" aria-hidden="true"></span>
         </div>
 
 
         <ol class="cards reveal">
           <li style="--accent: var(--qa)">
-            <a href="#qa-runner"><span class="mono">01</span><strong>QA Runner</strong><em>Recette jouée par des agents</em></a>
+            <a href="#qa-runner"><strong>QA Runner</strong><em>Recette jouée par des agents</em></a>
           </li>
           <li style="--accent: var(--at)">
-            <a href="#attelya"><span class="mono">02</span><strong>Attelya</strong><em>Sites d'artistes conçus par un agent</em></a>
+            <a href="#attelya"><strong>Attelya</strong><em>Sites d'artistes conçus par un agent</em></a>
           </li>
           <li style="--accent: var(--bf)">
-            <a href="#butterfly"><span class="mono">03</span><strong>Butterfly 360</strong><em>Tickets qualifiés et préparés par l'IA</em></a>
+            <a href="#butterfly"><strong>Butterfly 360</strong><em>Tickets qualifiés et préparés par l'IA</em></a>
           </li>
           <li style="--accent: var(--zb)">
-            <a href="#zouritebnb"><span class="mono">04</span><strong>Zouritebnb</strong><em>Location de vacances solidaire</em></a>
+            <a href="#zouritebnb"><strong>Zouritebnb</strong><em>Location de vacances solidaire</em></a>
           </li>
         </ol>
       </div>
@@ -150,9 +223,8 @@ const derive = {
 
     <section id="methode" class="method">
       <div class="container">
-        <p class="eyebrow reveal">Méthode</p>
         <h2 class="reveal">Garder la qualité et répondre aux exigences</h2>
-        <p class="method-intro reveal">Sur tous mes projets, cinq garde-fous se complètent : l'IA va vite, ces briques garantissent qu'elle va dans la bonne direction.</p>
+        <p class="method-intro reveal">Sur tous mes projets, cinq garde-fous se complètent&nbsp;: un harnais guide l'IA en amont, trois contrôles vérifient ce qu'elle produit, et un score suit la dérive dans la durée.</p>
 
         <div class="schema">
           <article class="sch-card sch-wide reveal" style="--accent: var(--cv-blue)">
@@ -191,9 +263,97 @@ const derive = {
       </div>
     </section>
 
+    <section id="equipe" class="method">
+      <div class="container">
+        <h2 class="reveal">L'IA dans une équipe&nbsp;: elle accélère, l'humain décide</h2>
+        <p class="method-intro reveal">Le métier définit le quoi, la technique le comment, et l'IA assiste chaque rôle sans en remplacer aucun. J'interviens à la charnière, comme product lead ou comme tech lead.</p>
+
+        <div class="roles reveal">
+          <p class="side" style="--accent: var(--cv-orange); grid-area: quoi">Le métier définit le quoi</p>
+          <div class="role-node" style="--accent: var(--cv-orange); grid-area: pm">
+            <strong>Product manager</strong>
+            <p>Porte la voix des utilisateurs&nbsp;: interviews, retours du terrain.</p>
+          </div>
+          <p class="role-link" style="grid-area: l1"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M3 6h34M8 2 3 6l5 4M32 2l5 4-5 4" /></svg>co-écrivent la spec</p>
+          <div class="role-node mine" style="--accent: var(--cv-orange); grid-area: pl">
+            <strong>Product lead <span class="here">mon rôle</span></strong>
+            <p>Écrit la spec métier, priorise, mesure l'impact de ce qui est livré.</p>
+          </div>
+          <p class="role-link" style="grid-area: l2"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M3 6h34M32 2l5 4-5 4" /></svg>spec validée</p>
+          <p class="side" style="--accent: var(--cv-blue); grid-area: comment">La technique définit le comment</p>
+          <div class="role-node mine" style="--accent: var(--cv-blue); grid-area: tl">
+            <strong>Tech lead <span class="here">mon rôle</span></strong>
+            <p>Garantit la qualité&nbsp;: constitution du dépôt, garde-fous, plan technique.</p>
+          </div>
+          <p class="role-link" style="grid-area: l3"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M3 6h34M32 2l5 4-5 4" /></svg>plan et garde-fous</p>
+          <div class="role-node" style="--accent: var(--cv-blue); grid-area: dev">
+            <strong>Développeurs</strong>
+            <p>Implémentent avec les agents, écrivent les tests, relisent chaque diff.</p>
+          </div>
+        </div>
+
+        <p class="roles-ia reveal"><strong>L'IA, à chaque étape</strong><span>Elle questionne la spec, découpe les tâches, écrit le code et relit les diffs. Elle ne valide rien&nbsp;: chaque étape garde un propriétaire humain.</span></p>
+
+        <h3 class="sub reveal">Les règles qui tiennent l'ensemble</h3>
+        <dl class="rules">
+          {reglesEquipe.map((r, i) => (
+            <div class="reveal" style={`transition-delay: ${(i % 2) * 90}ms`}>
+              <dt>{r.title}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {deckUrl && (
+          <p class="deck reveal">
+            <a class="more" href={deckUrl} rel="noopener">La méthode complète, en slides<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+          </p>
+        )}
+      </div>
+    </section>
+
+    <section id="ia" class="method">
+      <div class="container">
+        <h2 class="reveal">L'IA dans un logiciel&nbsp;: outillée, bornée, mesurée</h2>
+        <p class="method-intro reveal">Mettre un modèle en production, c'est décider ce qu'il a le droit de faire, ce qu'il coûte et comment on vérifie ses réponses. Voici ce que j'ai mis en place, produit par produit.</p>
+
+        <dl class="rules three">
+          <div class="reveal">
+            <dt>Des agents outillés</dt>
+            <dd>Le modèle ne répond pas de mémoire, il appelle des outils&nbsp;: l'API du LMS dans <a href="#butterfly">Butterfly 360</a>, un navigateur piloté par Playwright MCP dans <a href="#qa-runner">QA Runner</a>.</dd>
+          </div>
+          <div class="reveal" style="transition-delay: 90ms">
+            <dt>Un humain qui valide</dt>
+            <dd>Dans <a href="#butterfly">Butterfly 360</a>, chaque action dans le LMS et chaque réponse au client attend la validation d'une personne du support.</dd>
+          </div>
+          <div class="reveal" style="transition-delay: 180ms">
+            <dt>Un coût borné</dt>
+            <dd>Dans <a href="#attelya">Attelya</a>, chaque artiste a un budget mensuel&nbsp;: au-delà de 2&nbsp;€ de consommation, l'agent se met en pause.</dd>
+          </div>
+          <div class="reveal">
+            <dt>Un périmètre cloisonné</dt>
+            <dd>Dans <a href="#qa-runner">QA Runner</a>, l'agent travaille dans un conteneur, avec des jetons dédiés et un proxy filtrant&nbsp;: l'application testée n'est jamais modifiée.</dd>
+          </div>
+          <div class="reveal" style="transition-delay: 90ms">
+            <dt>Des réponses évaluées</dt>
+            <dd>Un banc d'essai pour le prompt de qualification de <a href="#butterfly">Butterfly 360</a>&nbsp;; des traces Langfuse et une notation LLM-as-judge pour comparer deux versions d'un assistant.</dd>
+          </div>
+          <div class="reveal" style="transition-delay: 180ms">
+            <dt>Un modèle interchangeable</dt>
+            <dd>Le modèle est un adaptateur&nbsp;: Claude pour démarrer, un modèle auto-hébergé (Ollama, vLLM) en cible, sans toucher au métier.</dd>
+          </div>
+        </dl>
+
+        <p class="aside reveal">Les deux derniers points viennent d'un projet personnel&nbsp;: un assistant conversationnel qui cherche et réserve un logement sur <a href="#zouritebnb">Zouritebnb</a> depuis un chat. NestJS en architecture hexagonale, LangGraph, et un serveur MCP avec des «&nbsp;domain packs&nbsp;» pour brancher un autre site sans toucher au cœur.</p>
+
+        <ul class="chips reveal" aria-label="Outils IA">
+          {stackIa.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </section>
+
     <ProjectSection
       id="qa-runner"
-      index="01"
       kicker="Outil d'équipe"
       name="QA Runner"
       tagline="Des agents IA qui jouent vos scénarios de recette dans de vrais navigateurs, et ouvrent les tickets quand ça casse."
@@ -216,7 +376,6 @@ const derive = {
 
     <ProjectSection
       id="attelya"
-      index="02"
       kicker="SaaS pour artistes"
       name="Attelya"
       tagline="L'artiste parle de son univers, l'agent conçoit son site. En ligne en quelques minutes, pour 14 € par mois."
@@ -240,7 +399,6 @@ const derive = {
 
     <ProjectSection
       id="butterfly"
-      index="03"
       kicker="Outil métier · support client"
       name="Butterfly 360 · Support"
       tagline="Une boîte de tickets où l'IA qualifie chaque email, l'assigne au bon agent et prépare l'action dans le LMS."
@@ -265,7 +423,6 @@ const derive = {
 
     <ProjectSection
       id="zouritebnb"
-      index="04"
       kicker="Place de marché"
       name="Zouritebnb"
       tagline="La location de vacances à l'île Rodrigues où chaque séjour soutient un projet solidaire local."
@@ -287,26 +444,71 @@ const derive = {
       <ZouriteAnimation />
     </ProjectSection>
 
+    <section id="parcours" class="method">
+      <div class="container">
+        <h2 class="reveal">Parcours</h2>
+        <p class="method-intro reveal">Avant les agents, plus de dix ans de back-end en équipe&nbsp;: du legacy à faire évoluer, des tests à installer, des développeurs à accompagner.</p>
+
+        <ol class="timeline">
+          {parcours.map((p) => (
+            <li class="reveal">
+              <p class="tl-when mono">{p.period}</p>
+              <div class="tl-who">
+                <h3>{p.company}</h3>
+                <p>{p.role}</p>
+              </div>
+              <p class="tl-what">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <dl class="tl-more reveal">
+          <div>
+            <dt>Missions freelance</dt>
+            <dd>WellSail (NestJS, TDD outside-in), infosci (rapprochement bancaire), un LMS indépendant (Ansible, CI/CD), un CRM de gestion de leads (Laravel, architecture hexagonale), formateur Laravel pour la Marine nationale.</dd>
+          </div>
+          <div>
+            <dt>Formation</dt>
+            <dd>Ingénieur informatique, ISEN Toulon (2008&nbsp;–&nbsp;2013).</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <section id="savoir-etre" class="method soft">
       <div class="container">
-        <p class="eyebrow reveal">Savoir-être</p>
         <h2 class="reveal">Comment je travaille avec l'équipe</h2>
-        <ol class="steps">
+        <ul class="steps">
           {softSkills.map((s, i) => (
             <li class="reveal" style={`transition-delay: ${i * 90}ms`}>
-              <span class="mono">0{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="method">
+      <div class="container">
+        <h2 class="reveal">Disponible pour une mission</h2>
+        <p class="method-intro reveal">Freelance, à distance ou sur site depuis Le Pradet (Var). Pour intégrer l'IA dans votre logiciel, ou pour l'installer dans votre équipe sans perdre la qualité.</p>
+        <div class="cta reveal">
+          <a class="download" href="mailto:guillaume.cozic@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>M'écrire</a>
+          <ul class="contact" aria-label="Autres contacts">
+            <li><a href="tel:+33769239827"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>07 69 23 98 27</a></li>
+            <li><a href="https://linkedin.com/in/guillaumecozic" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>LinkedIn</a></li>
+            <li><a href="https://malt.fr/profile/guillaumecozic" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>Malt</a></li>
+            <li><a href={cvPdf} download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>CV en PDF</a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Guillaume Cozic · Développeur full-stack</p>
+      <p>Guillaume Cozic · Product IA Engineer</p>
       <a href="https://github.com/guillaume-cozic" rel="noopener">github.com/guillaume-cozic</a>
     </div>
   </footer>
@@ -332,11 +534,11 @@ const derive = {
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-  .brand { font: 700 1.1rem var(--font-display); text-decoration: none; }
+  .brand { font: 700 var(--text-subtitle) var(--font-display); text-decoration: none; }
   nav { margin-left: auto; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   nav a {
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: var(--text-meta);
     color: var(--ink-3);
     padding: 6px 12px;
     border-radius: 999px;
@@ -361,13 +563,13 @@ const derive = {
     justify-content: center;
     gap: 4px;
   }
-  .burger span { display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .25s, opacity .2s; }
+  .burger span { display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .2s; }
   .burger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .topbar:global(.menu-open) .burger span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
   .topbar:global(.menu-open) .burger span:nth-child(2) { opacity: 0; }
   .topbar:global(.menu-open) .burger span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
-  @media (max-width: 760px) {
+  @media (max-width: 820px) {
     .burger { display: inline-flex; }
     .topbar-cv { margin-left: auto; width: 38px; height: 38px; padding: 0; justify-content: center; }
     .topbar-cv span { display: none; }
@@ -385,22 +587,10 @@ const derive = {
       display: none;
     }
     .topbar:global(.menu-open) nav { display: flex; }
-    nav a { font-size: 1rem; padding: 10px 14px; border-radius: 10px; }
+    nav a { font-size: var(--text-body); padding: 10px 14px; border-radius: 12px; }
   }
 
   .hero { position: relative; padding: clamp(80px, 14vw, 160px) 0 clamp(64px, 10vw, 120px); overflow: hidden; }
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-    opacity: .5;
-    animation: grid-drift 30s linear infinite;
-  }
-  @keyframes grid-drift { to { background-position: 48px 48px; } }
 
   .hero-head {
     display: grid;
@@ -414,26 +604,24 @@ const derive = {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 0;
-    font: 600 0.8rem var(--font-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    margin: 0 0 18px;
+    font: 500 var(--text-small) var(--font-mono);
   }
   .role-product { color: var(--cv-orange); }
   .role-tech { color: var(--cv-blue); }
   .role-main { color: var(--ink); border-bottom: 2px dashed var(--ink-3); padding-bottom: 2px; }
   .role-line { width: 28px; height: 1.5px; background: var(--ink-3); }
   h1 {
-    font-size: clamp(3rem, 9vw, 6.5rem);
+    font-size: var(--text-display);
     letter-spacing: -0.04em;
-    margin: 14px 0 10px;
+    margin: 0 0 16px;
   }
   .motto {
-    font: italic 400 clamp(1.25rem, 2.6vw, 1.75rem) / 1.35 'Fraunces', Georgia, serif;
+    font: italic 400 var(--text-motto) / 1.35 'Fraunces', Georgia, serif;
     color: var(--ink);
     margin: 0 0 14px;
   }
-  .pitch { color: var(--ink-2); max-width: 58ch; margin: 0 0 22px; font-size: 1.05rem; }
+  .pitch { color: var(--ink-2); max-width: 58ch; margin: 0 0 22px; font-size: var(--text-lead); }
   .contact {
     list-style: none;
     padding: 0;
@@ -441,7 +629,7 @@ const derive = {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 22px;
-    font-size: 0.92rem;
+    font-size: var(--text-meta);
     color: var(--ink-2);
   }
   .contact li, .contact a { display: inline-flex; align-items: center; gap: 7px; }
@@ -456,14 +644,17 @@ const derive = {
     padding: 11px 18px;
     border-radius: 12px;
     background: var(--cv-orange);
-    color: #160b05;
+    color: var(--on-accent);
     font-weight: 600;
     text-decoration: none;
-    transition: transform .2s, box-shadow .2s;
+    transition: transform .2s cubic-bezier(.25,1,.5,1), box-shadow .2s;
   }
-  .download:hover { color: #160b05; transform: translateY(-2px); box-shadow: 0 12px 30px -12px var(--cv-orange); }
+  @media (hover: hover) {
+    .download:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.7); }
+  }
+  .download:active { transform: none; box-shadow: none; }
   .download:focus-visible, .topbar-cv:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .download span { font: 500 0.78rem var(--font-mono); opacity: .75; }
+  .download span { font: 500 var(--text-label) var(--font-mono); opacity: .75; }
   .download svg, .topbar-cv svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .topbar-cv {
     display: inline-flex;
@@ -474,11 +665,11 @@ const derive = {
     border-radius: 999px;
     border: 1px solid var(--cv-orange);
     color: var(--cv-orange);
-    font-size: 0.85rem;
+    font-size: var(--text-meta);
     font-weight: 600;
     text-decoration: none;
   }
-  .topbar-cv:hover { background: var(--cv-orange); color: #160b05; }
+  .topbar-cv:hover { background: var(--cv-orange); color: var(--on-accent); }
   .contact svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   .portrait { position: relative; margin: 0; width: clamp(140px, 22vw, 240px); aspect-ratio: 1; }
@@ -495,7 +686,6 @@ const derive = {
     inset: 0;
     border-radius: 50%;
     border: 2px solid var(--cv-orange);
-    box-shadow: 0 0 60px -10px color-mix(in srgb, var(--cv-orange) 60%, transparent);
   }
   .portrait-ring::after {
     content: '';
@@ -517,15 +707,15 @@ const derive = {
     position: relative;
   }
   .principles li { border-top: 1px solid var(--line); padding-top: 14px; }
-  .principles .mono { color: var(--cv-orange); font-size: 0.8rem; margin-right: 8px; }
-  .principles strong { font: 600 1.05rem var(--font-display); }
-  .principles p { margin: 6px 0 0; color: var(--ink-2); font-size: 0.92rem; }
+  .principles .mono { color: var(--cv-orange); font-size: var(--text-label); margin-right: 8px; }
+  .principles strong { font: 600 var(--text-subtitle) var(--font-display); }
+  .principles p { margin: 6px 0 0; color: var(--ink-2); font-size: var(--text-small); }
 
   .terminal {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font: 500 0.95rem var(--font-mono);
+    font: 500 var(--text-small) var(--font-mono);
     padding: 12px 18px;
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -554,9 +744,6 @@ const derive = {
     3.2%, 16.8% { opacity: 1; transform: none; }
     20%, 100% { opacity: 0; transform: translateY(-100%); }
   }
-  .caret { flex: none; width: 8px; height: 1.1em; background: var(--ink); animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
 
   .cards {
     list-style: none;
@@ -580,18 +767,17 @@ const derive = {
     background: var(--bg-2);
     transition: border-color .25s, transform .25s;
   }
-  .cards a:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .cards .mono { color: var(--accent); font-size: 0.8rem; }
-  .cards strong { font: 600 1.25rem var(--font-display); }
-  .cards em { font-style: normal; color: var(--ink-3); font-size: 0.9rem; }
+  .cards a:active { border-color: var(--accent); }
+  @media (hover: hover) {
+    .cards a:hover { border-color: var(--accent); transform: translateY(-3px); }
+  }
+  .cards a { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .cards strong { font: 600 var(--text-title) var(--font-display); }
+  .cards em { font-style: normal; color: var(--ink-3); font-size: var(--text-meta); }
 
   .method { padding: clamp(72px, 12vw, 140px) 0; border-top: 1px solid var(--line); }
-  .method h2 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.03em; margin: 12px 0 16px; max-width: none; white-space: nowrap; }
-  .method-intro { color: var(--ink-2); max-width: none; white-space: nowrap; margin: 0 0 40px; font-size: 1.1rem; }
-  .steps > li { display: flex; flex-direction: column; }
-  .steps .tools { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .steps .tools li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font: 500 0.72rem var(--font-mono); color: var(--ink-2); background: none; }
-  .steps .tools li::after { content: none !important; }
+  .method h2 { font-size: var(--text-section); letter-spacing: -0.03em; margin: 0 0 16px; }
+  .method-intro { color: var(--ink-2); max-width: 64ch; margin: 0 0 40px; font-size: var(--text-lead); }
   .steps {
     list-style: none;
     padding: 0;
@@ -599,18 +785,18 @@ const derive = {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    counter-reset: none;
   }
   .steps > li {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--line);
     border-radius: 16px;
     padding: 22px;
     background: var(--bg-2);
     position: relative;
   }
-  .steps .mono { color: var(--ink-3); font-size: 0.8rem; }
-  .steps h3 { font-size: 1.3rem; margin: 8px 0 10px; }
-  .steps p { margin: 0; color: var(--ink-2); font-size: 0.93rem; }
+  .steps h3 { font-size: var(--text-title); margin: 0 0 10px; }
+  .steps p { margin: 0; color: var(--ink-2); font-size: var(--text-small); }
 
   .schema { display: flex; flex-direction: column; gap: 16px; }
   .sch-card {
@@ -621,13 +807,14 @@ const derive = {
     display: flex;
     flex-direction: column;
   }
-  .sch-card .mono { color: var(--accent); font-size: 0.8rem; }
-  .sch-card h3 { font-size: 1.2rem; margin: 8px 0 8px; }
-  .sch-card p { margin: 0; color: var(--ink-2); font-size: 0.93rem; }
+  .sch-card .mono { color: var(--accent); font-size: var(--text-label); }
+  .sch-card h3 { font-size: var(--text-title); margin: 8px 0 8px; }
+  .sch-card p { margin: 0; color: var(--ink-2); font-size: var(--text-small); }
   .sch-card .tools { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .sch-card .tools li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font: 500 0.72rem var(--font-mono); color: var(--ink-2); }
+  .sch-card .tools li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font: 500 var(--text-label) var(--font-mono); color: var(--ink-2); }
   .sch-wide { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: baseline; }
   .sch-wide .sch-body { min-width: 0; }
+  .sch-wide p { max-width: 64ch; }
   .sch-wide .tools { margin: 0; justify-content: flex-end; max-width: 320px; }
   .sch-wide h3 { margin-top: 0; }
 
@@ -637,7 +824,7 @@ const derive = {
     align-items: center;
     min-height: 56px;
     color: var(--ink-3);
-    font: 500 0.72rem var(--font-mono);
+    font: 500 var(--text-label) var(--font-mono);
   }
   .sch-flow::before { content: ''; flex: 1; width: 1px; background: var(--ink-3); opacity: 0.5; }
   .sch-flow span { padding: 4px 0; }
@@ -647,17 +834,164 @@ const derive = {
     border-radius: 12px;
     padding: 12px 32px;
     background: var(--panel);
-    font: 600 1.05rem var(--font-display);
+    font: 600 var(--text-subtitle) var(--font-display);
   }
 
   .sch-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .sch-row .sch-card { height: 100%; }
 
-  .footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--ink-3); font-size: 0.9rem; }
+  /* Hero : les deux missions recherchées */
+  .offers { position: relative; margin: 0 0 40px; }
+  .offers-lead { margin: 0 0 16px; font-size: var(--text-lead); }
+  .offers ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .offers li {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    border-radius: 16px;
+    background: var(--bg-2);
+  }
+  .offers h2 { font-size: var(--text-title); margin: 0 0 8px; }
+  .offers li p { margin: 0 0 18px; color: var(--ink-2); font-size: var(--text-small); max-width: 62ch; }
+  .offer-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .more {
+    --accent-ink: color-mix(in srgb, var(--accent, var(--cv-orange)) 78%, var(--ink));
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-ink);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .more:hover { text-decoration: underline; }
+  .more svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.25,1,.5,1); }
+  @media (hover: hover) {
+    .more:hover svg { transform: translateX(3px); }
+  }
+
+  /* Équipe : qui décide quoi */
+  .roles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 96px minmax(0, 1fr) 96px minmax(0, 1fr);
+    grid-template-areas:
+      'pm l1 pl l2 tl l3 dev'
+      'quoi quoi quoi . comment comment comment';
+    row-gap: 14px;
+  }
+  .role-node {
+    --accent-ink: color-mix(in srgb, var(--accent) 78%, var(--ink));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    background: var(--bg-2);
+  }
+  .role-node.mine { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .role-node strong { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font: 600 var(--text-subtitle) var(--font-display); }
+  .role-node p { margin: 6px 0 0; color: var(--ink-2); font-size: var(--text-small); line-height: 1.5; }
+  .here {
+    font: 500 var(--text-label) var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 2px 8px;
+    color: var(--accent-ink);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--bg));
+  }
+  .role-link {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 6px;
+    text-align: center;
+    font: 500 var(--text-label) / 1.35 var(--font-mono);
+    color: var(--ink-3);
+  }
+  .role-link svg { width: 40px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .side {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+    color: color-mix(in srgb, var(--accent) 78%, var(--ink));
+    font-size: var(--text-meta);
+    font-weight: 600;
+    text-align: center;
+  }
+  .roles-ia {
+    margin: 22px 0 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 24px;
+    align-items: baseline;
+    border: 1px solid var(--ink-3);
+    border-radius: 12px;
+    padding: 14px 22px;
+    background: var(--panel);
+  }
+  .roles-ia strong { font: 600 var(--text-subtitle) var(--font-display); }
+  .roles-ia span { color: var(--ink-2); font-size: var(--text-small); max-width: 72ch; }
+
+  /* Listes « principe + preuve » : règles d'équipe, pratiques IA */
+  .sub { font-size: var(--text-title); margin: clamp(48px, 7vw, 72px) 0 20px; }
+  .rules { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 64px); }
+  .rules.three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 40px); }
+  .rules > div { border-top: 1px solid var(--line); padding: 16px 0 24px; }
+  .rules dt { font: 600 var(--text-subtitle) var(--font-display); }
+  .rules dd { margin: 6px 0 0; color: var(--ink-2); font-size: var(--text-small); max-width: 62ch; }
+  .rules dd a, .aside a { color: var(--ink); }
+  .deck { margin: 8px 0 0; }
+  .aside { margin: 12px 0 28px; max-width: 72ch; color: var(--ink-2); font-size: var(--text-small); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .chips li {
+    font: 500 var(--text-label) var(--font-mono);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  /* Parcours */
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li, .tl-more > div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 15rem) minmax(0, 1fr);
+    gap: 6px clamp(20px, 3vw, 40px);
+    align-items: baseline;
+  }
+  .timeline li { padding: 20px 0; border-top: 1px solid var(--line); }
+  .tl-when { margin: 0; color: var(--ink-2); font-size: var(--text-meta); }
+  .tl-who h3 { font-size: var(--text-title); margin: 0; }
+  .tl-who p { margin: 4px 0 0; color: var(--ink-3); font-size: var(--text-meta); }
+  .tl-what, .tl-more dd { margin: 0; color: var(--ink-2); font-size: var(--text-small); max-width: 68ch; }
+  .tl-more { margin: 0; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+  .tl-more dt { grid-column: 1 / 3; font: 600 var(--text-subtitle) var(--font-display); }
+
+  /* Contact */
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+  .cta .download, .cta .contact { margin: 0; }
+
+  .footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--ink-3); font-size: var(--text-meta); }
   .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .footer a { color: var(--ink-2); }
 
+  @media (max-width: 1100px) {
+    .roles { display: flex; flex-direction: column; gap: 10px; }
+    .role-node strong { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+    .role-link { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 2px 20px; text-align: left; }
+    .role-link svg { rotate: 90deg; width: 28px; }
+    .side { padding: 0; border-top: 0; text-align: left; }
+    .side:not(:first-child) { margin-top: 14px; }
+  }
   @media (max-width: 900px) {
+    .offers ul { grid-template-columns: minmax(0, 1fr); }
+    .roles-ia { grid-template-columns: minmax(0, 1fr); }
+    .rules, .rules.three { grid-template-columns: minmax(0, 1fr); }
+    .timeline li, .tl-more > div { grid-template-columns: minmax(0, 1fr); }
+    .tl-more dt { grid-column: auto; }
     .principles { grid-template-columns: minmax(0, 1fr); }
     .cards, .steps { grid-template-columns: minmax(0, 1fr); }
     .sch-row { grid-template-columns: minmax(0, 1fr); }
@@ -665,15 +999,30 @@ const derive = {
     .sch-wide .tools { justify-content: flex-start; max-width: none; }
   }
   @media (max-width: 640px) {
-    .method h2, .method-intro { white-space: normal; }
     .hero-head { grid-template-columns: minmax(0, 1fr); }
     .portrait { order: -1; width: 150px; }
   }
   @media (max-width: 560px) {
-    .terminal { font-size: 0.8rem; }
+    .terminal { font-size: var(--text-meta); }
+    .role { font-size: var(--text-label); gap: 8px; }
+    .role-line { width: 16px; }
+  }
+  @media (pointer: coarse) {
+    .contact { gap: 0 22px; }
+    .contact li { min-height: 44px; }
+    .contact a { align-self: stretch; }
+    .brand { padding: 11px 8px; margin-left: -8px; }
+    .more { padding-block: 11px; margin-block: -11px; }
+    .footer a { display: inline-block; padding-block: 11px; }
+  }
+  @media (pointer: coarse) and (max-width: 820px) {
+    .burger, .topbar-cv { width: 44px; height: 44px; }
+  }
+  @media (max-width: 400px) {
+    .download span { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-grid, .rotator span, .caret, .portrait-ring::after { animation: none; }
+    .rotator span, .portrait-ring::after { animation: none; }
     .rotator span:first-child { opacity: 1; }
   }
 </style>

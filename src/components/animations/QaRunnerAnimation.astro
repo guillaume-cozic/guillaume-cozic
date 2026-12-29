@@ -77,6 +77,7 @@ const rows = [
 ---
 
 <div class="scene qr" id="scene-qarunner" data-loop="12500" role="img"
+  data-cam={JSON.stringify([[0, 136, 0, 270], [1, 130, 130, 270], [7.9, 298, 0, 300]])}
   aria-label="Animation de l'écran Campagne de QA Runner : l'agent joue quatre scénarios de recherche de Zouritebnb, son activité défile en direct, les compteurs OK et KO montent, un scénario échoue, puis on crée le ticket correspondant.">
   <style is:inline set:html={scrollCss}></style>
   <svg viewBox="0 0 600 400" aria-hidden="true">
@@ -281,5 +282,5 @@ const rows = [
   .qr .ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: qr-ripple 0.6s 9.6s ease-out; }
   @keyframes qr-ripple { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(2.6); } }
   .qr .toast { animation: qr-rise 0.35s 9.9s ease both; }
-  .qr .issue { transform-box: fill-box; transform-origin: center; animation: qr-pop 0.4s 10s cubic-bezier(.3,1.6,.5,1) both; }
+  .qr .issue { transform-box: fill-box; transform-origin: center; animation: qr-pop 0.4s 10s cubic-bezier(.25,1,.5,1) both; }
 </style>
