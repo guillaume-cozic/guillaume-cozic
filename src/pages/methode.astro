@@ -70,6 +70,16 @@ const controles = suite.slice(0, 3);
 const derive = suite[3];
 
 // Prolongent le harnais : ce ne sont pas des garde-fous de plus, ils n'apparaissent pas dans la vue d'ensemble.
+const methodeCommune = {
+  id: 'speckit',
+  num: '01',
+  accent: harnais.accent,
+  court: 'Spec Kit en équipe',
+  titre: 'Une méthode commune, quel que soit le moteur',
+  texte: "Avec Spec Kit, chaque développeur suit les mêmes étapes et produit les mêmes documents. La méthode vit dans le dépôt, pas dans l'outil d'IA : on peut changer de moteur, ou en mélanger plusieurs dans l'équipe, sans changer de façon de travailler.",
+  outils: ['Spec Kit', 'Markdown', 'Git'],
+};
+const moteurs = ['Claude Code', 'Codex', 'GitHub Copilot'];
 const constitution = {
   id: 'constitution',
   num: '01',
@@ -95,7 +105,7 @@ const diagrammes = {
   texte: "Dès que l'agent a planifié, un hook dessine ce qui va changer côté back : l'architecture en modèle C4 et le domaine en diagramme de classes UML. On corrige le plan sur un schéma, avant de découper les tâches.",
   outils: ['Hook after_plan', 'Mermaid', 'C4', 'UML'],
 };
-const details = [harnais, constitution, diagrammes, ...suite];
+const details = [harnais, methodeCommune, constitution, diagrammes, ...suite];
 
 const slides = [
   { id: 'couverture', court: 'Couverture' },
@@ -160,6 +170,31 @@ const slides = [
                     {etapesSpec.map((e) => <li><strong>{e.nom}</strong><span class="mono">{e.fichier}</span></li>)}
                   </ol>
                   <figcaption>Chaque étape produit un document que la suivante utilise. Le code arrive en dernier.</figcaption>
+                </>
+              )}
+
+              {g.id === 'speckit' && (
+                <>
+                  <p class="tier"><strong>Le moteur</strong> au choix de chacun</p>
+                  <ul class="team engines">
+                    {moteurs.map((m) => (
+                      <li>
+                        <svg viewBox="0 0 56 28" aria-hidden="true">
+                          <circle cx="13" cy="8" r="5" /><path d="M3 25c0-6 4-9 10-9s10 3 10 9" />
+                          <g class="bot"><rect x="34" y="9" width="19" height="15" rx="4" /><path d="M43.5 9V4M40 15v3M47 15v3" /></g>
+                        </svg>
+                        <strong>{m}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                  <svg class="share" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v40M50 0v20h200V0" /></svg>
+                  <div class="charter common">
+                    <p class="tier"><strong>La méthode</strong> la même pour tous</p>
+                    <ol>
+                      {etapesSpec.map((e) => <li>{e.nom}</li>)}
+                    </ol>
+                  </div>
+                  <figcaption>Exemple&nbsp;: trois développeurs, trois moteurs, une seule façon de travailler.</figcaption>
                 </>
               )}
 
@@ -460,6 +495,13 @@ const slides = [
   .team .bot { stroke: var(--accent); }
   .team strong { font: 600 var(--text-small) var(--font-display); }
   .team span { color: var(--ink-2); font-size: var(--text-label); }
+  .tier { margin: 0 0 12px; color: var(--ink-2); font-size: var(--text-meta); }
+  .tier strong { margin-right: 6px; color: var(--ink); font: 600 var(--text-subtitle) var(--font-display); }
+  .engines li { border: 1px dashed var(--ink-3); background: none; }
+  .common { padding: 14px 18px 18px; }
+  .common ol { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+  .common li { counter-increment: etape; font: 600 var(--text-small) var(--font-display); }
+  .common li::before { content: counter(etape) '. '; color: var(--accent-ink); }
   .doc { display: flex; justify-content: space-between; margin: 0; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, var(--bg)); color: var(--accent-ink); font-size: var(--text-meta); }
   .principles { margin: 0; padding: 0; list-style: none; }
   .principles li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; padding: 8px 0; }
@@ -495,6 +537,7 @@ const slides = [
     .who { display: none; }
     .trio { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .tile { padding: 11px; }
+    .common ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .visual text { font-size: 17px; }
     .visual text.strong { font-size: 18px; }
     .visual .uml text { font-size: 15px; }
