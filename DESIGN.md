@@ -19,6 +19,23 @@ colors:
   butterfly-amber: "#f5a524"
   zourite-blue: "#3b82f6"
   zourite-coral: "#f2675a"
+  light-bench: "#e7ebf1"
+  light-raised: "#f3f5f8"
+  light-panel: "#fbfcfd"
+  light-hairline: "#c3cad6"
+  light-ink: "#131926"
+  light-ink-2: "#414a5b"
+  light-ink-3: "#576071"
+  light-on-ember: "#ffffff"
+  light-ember: "#c64a10"
+  light-harbor-blue: "#3a66a6"
+  light-qa-green: "#0c7841"
+  light-qa-red: "#c4262e"
+  light-attelya-violet: "#7741c8"
+  light-attelya-apricot: "#a85f10"
+  light-butterfly-ochre: "#ba6e00"
+  light-zourite-blue: "#1d5fe0"
+  light-zourite-coral: "#c93a2c"
 typography:
   display:
     fontFamily: "Space Grotesk, system-ui, sans-serif"
@@ -130,6 +147,8 @@ components:
 
 **Creative North Star: "The Demo Bench"**
 
+Dark is the original theme and the reference for the descriptions below; the light theme is specified under Colors.
+
 A dark, quiet workbench where four real products are switched on one after the other. The frame stays neutral (night backgrounds, bone text, hairline borders) so each product can bring its own colour and its own animated scene. The page is a CV, so it reads top to bottom like a document: identity and the two missions on offer (AI in a product, AI in a team), AI in a team (roles and rules), AI in a product (practices with their proof), then one section per product, each with the same rhythm of scene, explanation, problem and solution, then what AI changed; it closes on the career timeline, the working style and the contact block.
 
 Personality comes from three precise details rather than decoration: the ember orange of the person (download, portrait ring, principle numbers), the italic serif motto as the only literary voice, and monospace kept for real technical material (stack chips, timings, the `claude` prompt).
@@ -167,9 +186,18 @@ A cool near-black frame with warm bone text, and one saturated hue per product.
 - **Ember Ink** (ember-ink): text on ember.
 
 ### Named Rules
-**The Borrowed Accent Rule.** A section never hard-codes a product hue; it sets `--accent` once and derives tints with `color-mix()` from it and `night`.
+**The Borrowed Accent Rule.** A section never hard-codes a product hue; it sets `--accent` once and derives tints with `color-mix()` from it and `--tint-base` (night in dark, panel in light).
 
-**The Accent Ink Rule.** Accent-coloured text on a tinted panel uses `--accent-ink` (accent mixed 78% with bone), never the raw accent, so it always clears 4.5:1.
+**The Accent Ink Rule.** Accent-coloured text on a tinted panel uses `--accent-ink` (accent mixed at `--accent-mix` with `--ink`: 78% in dark, 74% in light), never the raw accent, so it always clears 4.5:1. Accent text set straight on the page background mixes at `--accent-text`: 100% in dark, 74% in light, where the raw accent is only guaranteed 3:1.
+
+### Light theme: the same bench by day
+The page turns to a cool blue-grey, the daylight counterpart of night, never to cream. It stays clearly darker than white so panels, cards and the mostly white product screens stand out as the lit objects. Accents are re-pitched rather than inverted: ember turns burnt and carries white text, amber turns ochre, lilac turns violet, green deepens.
+
+- `src/styles/light.css` redefines the tokens of `global.css` and nothing else, apart from the toggle icon. A component never tests the theme; if it needs a different value, that value becomes a token.
+- **Depth reads upwards:** bench, raised, panel, from darkest to lightest. Tints mix into the panel (`--tint-base`), because mixed into the bench they look dirty.
+- **No wash:** `--wash` (the accent wash behind project sections) is 0% in light.
+- **Lowest ratios:** white on ember 4.8:1, `--accent-ink` on the 14% ochre tint 4.9:1, `--ink-3` on the bench 5.3:1; raw ochre as a graphic 3.3:1. Re-measure when changing an accent or a background.
+- Scenes keep their product colours in both themes.
 
 ## Typography
 
@@ -215,6 +243,7 @@ Mostly flat, with tonal layering (night, night raised, panel). Shadows are neutr
 ### Shadow Vocabulary
 - **Stage lift** (`box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.8)`): scene frames only.
 - **Button lift** (`box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.7)`): primary button on hover.
+- In light, the same offsets with ink at 35% and 45% (`--shadow-stage`, `--shadow-button`).
 
 ### Named Rules
 **The No-Glow Rule.** No zero-offset or coloured halos. Accent colour reaches a surface through a border or a 8–14% tint, never through a shadow.
@@ -251,7 +280,10 @@ Four role nodes in a row (16px radius, night raised), joined by mono link labels
 - **Timeline (`ol.timeline`):** hairline rows on three columns: period in mono, company and role, then what was done (68ch).
 
 ### Navigation
-Sticky top bar with 12px backdrop blur over 78% night. Links are slate pills turning bone on hover; the current section is a bone pill with night text. Below 820px (seven links no longer fit), a burger opens a full-width list (aria-expanded, Escape and outside click close it).
+Sticky top bar with 12px backdrop blur over 78% night. Links are slate pills turning bone on hover; the current section is a bone pill with night text. Below 860px (seven links and the theme toggle no longer fit), a burger opens a full-width list (aria-expanded, Escape and outside click close it).
+
+### Theme toggle
+A 38px hairline circle (44px target, 44px circle on coarse pointers) in both top bars. The icon and the French label name the theme it leads to. The light sheet is an inline `<style media="(prefers-color-scheme: light)">`: the system preference applies without JavaScript, and a stored choice (`localStorage.theme`) only rewrites that `media` attribute before first paint. Hidden without JavaScript.
 
 ### Method deck (`/methode/`)
 The guardrail method lives on its own page as slides: a horizontal scroll-snap row, one full-height `section` per slide, each with its own hash. Guardrail slides pair text with one diagram in a panel frame (22px radius) and set `--accent` once. The bottom bar holds one segment per slide, the count and two 44px buttons; arrows, Page Up/Down, Space, Home and End also work. Columns stack at 900px and a slide taller than the screen scrolls vertically. Without JavaScript the segments still link to each slide; in print, one slide per page.

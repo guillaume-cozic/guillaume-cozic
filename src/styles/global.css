@@ -40,6 +40,7 @@
   line-gap-override: 0%;
 }
 
+/* Thème sombre. Le thème clair (light.css) redéfinit ces mêmes tokens. */
 :root {
   --bg: #0b0d12;
   --bg-2: #11141b;
@@ -49,6 +50,7 @@
   --ink-2: #a9adb8;
   --ink-3: #888d99;
   --on-accent: #160b05;
+  --on-accent-soft: .75;
 
   --zb: #3b82f6;
   --zb-2: #f2675a;
@@ -59,6 +61,16 @@
   --bf: #f5a524;
   --cv-orange: #e0703a;
   --cv-blue: #6f9be0;
+
+  /* Part d'accent dans le texte : --accent-ink, puis accent posé directement sur le fond */
+  --accent-mix: 78%;
+  --accent-text: 100%;
+  /* Fond auquel se mêlent les teintes d'accent des cartes */
+  --tint-base: var(--bg);
+  /* Lavis d'accent derrière une section projet */
+  --wash: 14%;
+  --shadow-stage: rgb(0 0 0 / 0.8);
+  --shadow-button: rgb(0 0 0 / 0.7);
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
@@ -118,6 +130,9 @@ html { scrollbar-color: var(--line) var(--bg); }
 }
 
 .mono { font-family: var(--font-mono); }
+
+/* :where garde ces règles sous celles de light.css */
+:where(.theme-toggle .moon) { display: none; }
 
 /* Apparition au défilement : sans JS, le contenu reste visible */
 .js .reveal {

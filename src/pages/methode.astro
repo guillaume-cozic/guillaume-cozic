@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 const base = import.meta.env.BASE_URL;
 
@@ -123,6 +124,7 @@ const slides = [
     <header class="bar">
       <a class="back" href={base}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg>Retour au CV</a>
       <span class="who">Guillaume Cozic · Product IA Engineer</span>
+      <ThemeToggle />
     </header>
 
     <main class="slides" tabindex="0" aria-label="Slides de la méthode">
@@ -419,13 +421,16 @@ const slides = [
   .bar, .controls { display: flex; align-items: center; gap: 16px; padding: 10px clamp(16px, 4vw, 48px); }
   .bar { justify-content: space-between; border-bottom: 1px solid var(--line); font-size: var(--text-meta); color: var(--ink-3); }
   .back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--ink-2); text-decoration: none; }
+  .who { margin-left: auto; }
+  /* La cible tactile de 44px ne doit pas épaissir la barre */
+  .bar :global(.theme-toggle) { margin-block: -2px; }
   .back:hover { color: var(--ink); }
   .back svg, .button svg, .controls svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   .slides { position: relative; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .slides::-webkit-scrollbar { display: none; }
   .slides:focus-visible { outline-offset: -3px; }
-  .slide { --accent-ink: color-mix(in srgb, var(--accent) 78%, var(--ink)); flex: 0 0 100%; min-width: 0; display: flex; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; }
+  .slide { --accent-ink: color-mix(in srgb, var(--accent) var(--accent-mix), var(--ink)); flex: 0 0 100%; min-width: 0; display: flex; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; }
   .inner { width: min(1180px, 100% - 32px); margin: auto; padding: 32px 0; }
   .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); align-items: center; }
 
@@ -447,9 +452,9 @@ const slides = [
   /* Vue d'ensemble */
   .map { margin-top: 32px; }
   .map p { margin: 0; text-align: center; }
-  .tile { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); font: 600 var(--text-title) var(--font-display); text-decoration: none; transition: border-color .2s; }
+  .tile { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--accent) 9%, var(--tint-base)); font: 600 var(--text-title) var(--font-display); text-decoration: none; transition: border-color .2s; }
   .tile:hover { border-color: var(--accent); }
-  .tile .mono { color: color-mix(in srgb, var(--accent) 78%, var(--ink)); font-size: var(--text-meta); }
+  .tile .mono { color: color-mix(in srgb, var(--accent) var(--accent-mix), var(--ink)); font-size: var(--text-meta); }
   .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .flow { padding: 8px 0; color: var(--ink-3); font-size: var(--text-meta); }
   .ia { padding: 14px; border: 1px dashed var(--ink-3); border-radius: 16px; color: var(--ink-2); }
@@ -465,11 +470,11 @@ const slides = [
   .visual text.start { text-anchor: start; }
   .wire, .arrow, .curve, .threshold { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .hex, .box { fill: var(--bg-2); stroke: var(--ink-3); stroke-width: 1.5; stroke-linejoin: round; }
-  .hex.core, .box.core { fill: color-mix(in srgb, var(--accent) 14%, var(--bg)); stroke: var(--accent); }
+  .hex.core, .box.core { fill: color-mix(in srgb, var(--accent) 14%, var(--tint-base)); stroke: var(--accent); }
   .uml { --c: var(--ink-3); }
   .uml.new { --c: var(--qa); }
   .uml.changed { --c: var(--bf); }
-  .uml rect, .uml path { fill: color-mix(in srgb, var(--c) 12%, var(--bg)); stroke: var(--c); stroke-width: 1.5; }
+  .uml rect, .uml path { fill: color-mix(in srgb, var(--c) 12%, var(--tint-base)); stroke: var(--c); stroke-width: 1.5; }
   .diamond { fill: var(--ink-3); }
   .arrow.test { stroke: var(--accent); }
   .arrow.ko { stroke: var(--qa-ko); }
@@ -481,12 +486,12 @@ const slides = [
 
   .steps { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
   .steps li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
-  .steps li:last-child { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+  .steps li:last-child { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--tint-base)); }
   .steps li + li::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 6px); height: 18px; border-left: 1.5px solid var(--ink-3); }
   .steps strong { font: 600 var(--text-subtitle) var(--font-display); }
   .steps .mono { text-align: right; color: var(--ink-2); font-size: var(--text-meta); }
 
-  .charter { padding: 0 18px 4px; border: 1px solid var(--accent); border-radius: 16px; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .charter { padding: 0 18px 4px; border: 1px solid var(--accent); border-radius: 16px; background: color-mix(in srgb, var(--accent) 9%, var(--tint-base)); }
   .visual > .share { height: 36px; }
   .share path { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }

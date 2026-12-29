@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import lightCss from '../styles/light.css?raw';
 import interUrl from '../assets/fonts/inter-latin.woff2?url';
 import groteskUrl from '../assets/fonts/space-grotesk-latin.woff2?url';
 
@@ -20,6 +21,14 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Thème clair : suit le système, sauf choix mémorisé. Appliqué avant le premier rendu. -->
+    <style is:inline id="theme-light" media="(prefers-color-scheme: light)" set:html={lightCss}></style>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.getElementById('theme-light').media = theme === 'light' ? 'all' : 'not all';
+      } catch {}
+    </script>
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={groteskUrl} as="font" type="font/woff2" crossorigin />
   </head>
@@ -192,7 +201,7 @@ const { title, description } = Astro.props;
       document.addEventListener('click', (e) => {
         if (topbar && !topbar.contains(e.target as Node)) setMenu(false);
       });
-      window.matchMedia('(min-width: 821px)').addEventListener('change', (e) => {
+      window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
         if (e.matches) setMenu(false);
       });
 

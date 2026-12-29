@@ -83,9 +83,9 @@
 
 <style>
   .flow-section {
-    --tint-s: color-mix(in srgb, var(--cv-blue) 9%, var(--bg));
-    --tint-a: color-mix(in srgb, var(--at) 9%, var(--bg));
-    --tint-h: color-mix(in srgb, var(--bf) 8%, var(--bg));
+    --tint-s: color-mix(in srgb, var(--cv-blue) 9%, var(--tint-base));
+    --tint-a: color-mix(in srgb, var(--at) 9%, var(--tint-base));
+    --tint-h: color-mix(in srgb, var(--bf) 8%, var(--tint-base));
     padding: clamp(72px, 12vw, 140px) 0;
     border-top: 1px solid var(--line);
   }
@@ -107,9 +107,9 @@
   .node.e { border: 1px dashed var(--ink-3); background: transparent; }
   .node.h { border-color: var(--bf); background: var(--tint-h); }
   .node .mono { font-size: var(--text-label); color: var(--ink-3); min-width: 24px; padding-top: 3px; }
-  .node.s .mono { color: var(--cv-blue); }
-  .node.a .mono { color: var(--at); }
-  .node.h .mono { color: var(--bf); }
+  .node.s .mono { color: color-mix(in srgb, var(--cv-blue) var(--accent-text), var(--ink)); }
+  .node.a .mono { color: color-mix(in srgb, var(--at) var(--accent-text), var(--ink)); }
+  .node.h .mono { color: color-mix(in srgb, var(--bf) var(--accent-text), var(--ink)); }
   .node h3 { margin: 0; font-size: var(--text-subtitle); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .node p { margin: 4px 0 0; color: var(--ink-2); font-size: var(--text-small); line-height: 1.5; }
 

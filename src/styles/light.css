@@ -1,0 +1,33 @@
+html:root {
+  --bg: #e7ebf1;
+  --bg-2: #f3f5f8;
+  --panel: #fbfcfd;
+  --line: #c3cad6;
+  --ink: #131926;
+  --ink-2: #414a5b;
+  --ink-3: #576071;
+  --on-accent: #ffffff;
+  --on-accent-soft: 1;
+
+  --zb: #1d5fe0;
+  --zb-2: #c93a2c;
+  --qa: #0c7841;
+  --qa-ko: #c4262e;
+  --at: #7741c8;
+  --at-2: #a85f10;
+  --bf: #ba6e00;
+  --cv-orange: #c64a10;
+  --cv-blue: #3a66a6;
+
+  --accent-mix: 74%;
+  --accent-text: 74%;
+  --tint-base: var(--panel);
+  --wash: 0%;
+  --shadow-stage: rgb(19 25 38 / 0.35);
+  --shadow-button: rgb(19 25 38 / 0.45);
+
+  color-scheme: light;
+}
+
+.theme-toggle .sun { display: none; }
+.theme-toggle .moon { display: block; }
