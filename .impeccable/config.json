@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "inter fallback",
+        "createdAt": "2026-11-22T09:22:57.635Z",
+        "reason": "agent: metric-adjusted local Arial fallback for Inter to prevent layout shift, not a brand face"
+      }
+    ]
+  }
+}

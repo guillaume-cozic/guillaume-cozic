@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-22T08:50:00Z",
+  "title": "Design System: Guillaume Cozic · Product Engineer",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "tonalRamp": [
+          "#05060a",
+          "#0b0d12",
+          "#11141b",
+          "#151922",
+          "#262b37",
+          "#4a5060",
+          "#888d99",
+          "#ece9e2"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone"
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash"
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate"
+      },
+      "ember": {
+        "role": "primary",
+        "displayName": "Ember",
+        "tonalRamp": [
+          "#2a1308",
+          "#4d2210",
+          "#7a3618",
+          "#a84b22",
+          "#e0703a",
+          "#e88e62",
+          "#f0b08f",
+          "#f8d6c4"
+        ]
+      },
+      "harbor-blue": {
+        "role": "secondary",
+        "displayName": "Harbor Blue"
+      },
+      "qa-green": {
+        "role": "tertiary",
+        "displayName": "QA Green"
+      },
+      "attelya-lilac": {
+        "role": "tertiary",
+        "displayName": "Attelya Lilac"
+      },
+      "butterfly-amber": {
+        "role": "tertiary",
+        "displayName": "Butterfly Amber"
+      },
+      "zourite-blue": {
+        "role": "tertiary",
+        "displayName": "Zourite Blue"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Product names."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Méthode, Fonctionnement, Savoir-être headings."
+      },
+      "tagline": {
+        "displayName": "Tagline",
+        "purpose": "One-line promise under a product name."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraph of the hero and each section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Principles, flow nodes, toggles, brand."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary paragraphs inside cards and flows."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Nav, dates, contact list, footer."
+      },
+      "serif-accent": {
+        "displayName": "Serif accent",
+        "purpose": "The motto, once per page."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stack chips, dates, flow badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stage-lift",
+        "value": "0 24px 48px -24px rgb(0 0 0 / 0.8)",
+        "purpose": "Scene frames."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 10px 24px -10px rgb(0 0 0 / 0.7)",
+        "purpose": "Primary button on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(.25,1,.5,1)",
+        "purpose": "Reveals, scene entrances, button lift."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity/translateY(16px) 0.7s",
+        "purpose": "Section entrance, gated on the js class."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "400px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "portrait-stack",
+        "value": "640px"
+      },
+      {
+        "name": "burger",
+        "value": "760px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Download the PDF CV; the one ember-filled action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg>Télécharger mon CV <span>PDF · 364 Ko</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 12px; background: var(--cv-orange, #e0703a); color: var(--on-accent, #160b05); font: 600 1rem Inter, system-ui, sans-serif; text-decoration: none; transition: transform .2s cubic-bezier(.25,1,.5,1), box-shadow .2s; } .ds-btn-primary svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-btn-primary span { font: 500 0.78rem 'JetBrains Mono', monospace; opacity: .75; } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.7); } .ds-btn-primary:focus-visible { outline: 2px solid #ece9e2; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Compact CV link in the top bar.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">CV PDF</a>",
+      "css": ".ds-btn-outline { display: inline-flex; padding: 6px 12px; border-radius: 999px; border: 1px solid #e0703a; color: #e0703a; font: 600 0.85rem Inter, system-ui, sans-serif; text-decoration: none; } .ds-btn-outline:hover { background: #e0703a; color: #160b05; } .ds-btn-outline:focus-visible { outline: 2px solid #ece9e2; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Section links; the current one is a bone pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Méthode</a><a href=\"#\" class=\"active\">QA Runner</a><a href=\"#\">Attelya</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 10px; background: #0b0d12; } .ds-nav a { padding: 6px 12px; border-radius: 999px; color: #888d99; font: 400 0.88rem Inter, system-ui, sans-serif; text-decoration: none; transition: color .2s, background .2s; } .ds-nav a:hover { color: #ece9e2; } .ds-nav a.active { background: #ece9e2; color: #0b0d12; } .ds-nav a:focus-visible { outline: 2px solid #e0703a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Technology or tool tag; static.",
+      "html": "<ul class=\"ds-chips\"><li>NestJS</li><li>PostgreSQL</li><li>Playwright MCP</li></ul>",
+      "css": ".ds-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; } .ds-chips li { padding: 5px 10px; border-radius: 999px; border: 1px solid #262b37; color: #a9adb8; font: 500 0.78rem 'JetBrains Mono', monospace; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hero shortcut to a project section, border tinted by its accent.",
+      "html": "<a class=\"ds-card\" href=\"#\" style=\"--accent:#3ddc84\"><strong>QA Runner</strong><em>Recette jouée par des agents</em></a>",
+      "css": ".ds-card { display: grid; gap: 4px; padding: 18px 20px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 35%, #262b37); background: #11141b; color: #ece9e2; text-decoration: none; transition: border-color .25s, transform .25s; } .ds-card strong { font: 600 1.25rem 'Space Grotesk', system-ui, sans-serif; } .ds-card em { font-style: normal; color: #888d99; font-size: 0.9rem; } .ds-card:hover { border-color: var(--accent); transform: translateY(-3px); } .ds-card:focus-visible { outline: 2px solid #e0703a; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Demo Bench",
+    "overview": "A dark, quiet workbench where four real products are switched on one after the other. The frame stays neutral (night backgrounds, bone text, hairline borders) so each product can bring its own colour and its own animated scene. The page is a CV, so it reads top to bottom like a document: identity, method, then one section per product, each with the same rhythm of scene, explanation, problem and solution, then what AI changed.",
+    "keyCharacteristics": [
+      "Neutral night frame; colour belongs to products, not to the page.",
+      "One accent per section, passed as `--accent` and reused for borders, tints and labels.",
+      "Scenes are faithful reproductions of the real product screens, not illustrations.",
+      "Content stays readable without JavaScript and in print."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Accent Rule",
+        "body": "A section never hard-codes a product hue; it sets `--accent` once and derives tints with `color-mix()` from it and `night`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Ink Rule",
+        "body": "Accent-coloured text on a tinted panel uses `--accent-ink` (accent mixed 78% with bone), never the raw accent, so it always clears 4.5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Serif Rule",
+        "body": "Fraunces appears once, for the motto, in italic 400 only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real-Mono Rule",
+        "body": "Monospace is for technical material (stacks, timings, commands, file names), never as general decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Glow Rule",
+        "body": "No zero-offset or coloured halos. Accent colour reaches a surface through a border or a 8–14% tint, never through a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Self-Hosted Rule",
+        "body": "All four faces are self-hosted Latin woff2 files in `src/assets/fonts` (variable weights in one file per family), declared in `global.css`. Inter and Space Grotesk are preloaded; Inter falls back to a metric-adjusted Arial so the swap does not shift layout. Adding a weight outside the declared ranges means re-fetching the file.",
+        "section": "typography"
+      },
+      {
+        "name": "The Token-Only Rule",
+        "body": "A new size means a new role; if a role already fits, reuse it. Two roles never sit less than one step apart.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do pass product colour through `--accent` and derive tints with `color-mix()`.",
+      "Do keep `.reveal` gated on the `js` class so content shows without JavaScript and in print.",
+      "Do keep label text at 11.5px or more and slate as the lowest text tier.",
+      "Do use ease-out curves (`cubic-bezier(.25,1,.5,1)`) for entrances."
+    ],
+    "donts": [
+      "Don't put a small uppercase label above a heading; fold that information into the line under the heading.",
+      "Don't use coloured glows, decorative grid backgrounds or fake blinking cursors.",
+      "Don't number items unless the order carries meaning (the Butterfly flow steps and the five guardrails do; project cards do not).",
+      "Don't use bounce or overshoot easing."
+    ]
+  }
+}
